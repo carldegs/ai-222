@@ -26,6 +26,26 @@ const termsByDeck = {
     'panoptic segmentation', 'instance segmentation', 'softmax', 'skip', 'PSPNet', 'mIoU',
     'RoIAlign', 'MaskIoU', 'ProtoNet', 'Fast NMS', 'integral loss', 'semantic branch',
     'SAM 2', 'masklet', 'FIFO', 'boundary'
+  ],
+  autoencoders: [
+    'reconstruction', 'identity mapping', 'decoder', 'encoder', 'latent',
+    'residual', 'PCA', 'negative log', 'denoising', 'deterministic decoder'
+  ],
+  vae: [
+    'inference', 'posterior', 'evidence', 'ELBO', 'KL', 'Bernoulli', 'latent traversal',
+    'prior', 'standard deviation', 'reconstruction', 'decoder', 'condition'
+  ],
+  gan: [
+    'pixel fidelity', 'cycle consistency', 'likelihood', 'forward KL', 'discriminator',
+    'generator', 'non-saturating', 'gradient', 'condition', 'one-hot', 'authenticity'
+  ],
+  flows: [
+    'base', 'inverse', 'CDF', 'upper tail', 'orientation', 'determinant',
+    'Jacobian', 'log-scale', 'volume', 'negative log-likelihood', 'bits per dimension'
+  ],
+  diffusion: [
+    'trajectory', 'velocity', 'Brownian', 'marginal', 'score', 'Euler', 'DDPM', 'DDIM',
+    'conditional mean', 'variance', 'deterministic', 'denoising', 'diffusion index', 'percentage-point'
   ]
 };
 

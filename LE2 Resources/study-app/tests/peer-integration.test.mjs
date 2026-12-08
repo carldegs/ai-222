@@ -12,7 +12,8 @@ test('mixed practice renders scoped, slide-backed parts and displays exact solut
   for(const item of items){
     assert.ok(item.sources.length>=2);
     for(const [id,page] of item.sources){
-      const {optionalFromSlide,slideCount}=decks[id];
+      const {optionalFromSlide,slideCount,collection}=decks[id];
+      assert.equal(collection,'le2');
       assert.ok(page>=1 && page<=slideCount && page<(optionalFromSlide??Infinity));
     }
     for(const {formula,substitution} of item.steps){
@@ -43,12 +44,13 @@ test('FCN skip additions recover the selected edge and PSPNet pools actual means
   assert.deepEqual(poolToyFeature(2),[4,10,10,16]);
 });
 
-test('the mock exam gives each deck ten marks within exam scope', async ()=>{
+test('the Exam 2 mock gives each LE2 deck ten marks within exam scope', async ()=>{
   const {mockExam}=await import('../dist/mock-exam.mjs');
   const items=[...mockExam.problems.flatMap(problem=>problem.parts),...mockExam.theory];
-  const totals=Object.fromEntries(Object.keys(decks).map(id=>[id,0]));
+  const totals=Object.fromEntries(Object.values(decks).filter(deck=>deck.collection==='le2').map(deck=>[deck.id,0]));
   for(const item of items){
     const [[id,page]]=item.sources;
+    assert.ok(Object.hasOwn(totals,id));
     const {optionalFromSlide,slideCount}=decks[id];
     assert.ok(page>=1 && page<=slideCount && page<(optionalFromSlide??Infinity));
     totals[id]+=item.marks;

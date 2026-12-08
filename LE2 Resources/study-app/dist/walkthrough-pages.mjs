@@ -1,5 +1,10 @@
 import {examples as detectionExamples} from './decks/detection-practice.mjs';
 import {examples as segmentationExamples} from './decks/segmentation-practice.mjs';
+import {examples as autoencoderExamples} from './decks/autoencoders-practice.mjs';
+import {examples as vaeExamples} from './decks/vae-practice.mjs';
+import {examples as ganExamples} from './decks/gan-practice.mjs';
+import {examples as flowExamples} from './decks/flows-practice.mjs';
+import {examples as diffusionExamples} from './decks/diffusion-practice.mjs';
 
 const math = String.raw;
 
@@ -165,6 +170,31 @@ const extraRegularization = [
 ];
 
 export const walkthroughDetails = {
+  diffusion: {
+    extra: [],
+    practiceSlides: Object.fromEntries(diffusionExamples.map(({slide,discussion})=>[slide,discussion])),
+    noteSlides: []
+  },
+  flows: {
+    extra: [],
+    practiceSlides: Object.fromEntries(flowExamples.map(({slide,discussion})=>[slide,discussion])),
+    noteSlides: []
+  },
+  gan: {
+    extra: [],
+    practiceSlides: Object.fromEntries(ganExamples.map(({slide,discussion})=>[slide,discussion])),
+    noteSlides: []
+  },
+  vae: {
+    extra: [],
+    practiceSlides: Object.fromEntries(vaeExamples.map(({slide,discussion})=>[slide,discussion])),
+    noteSlides: []
+  },
+  autoencoders: {
+    extra: [],
+    practiceSlides: Object.fromEntries(autoencoderExamples.map(({slide,discussion})=>[slide,discussion])),
+    noteSlides: []
+  },
   detection: {
     extra: [],
     practiceSlides: Object.fromEntries(detectionExamples.map(({slide,discussion})=>[slide,discussion])),

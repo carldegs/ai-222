@@ -11,8 +11,13 @@ No dependency installation or build is required. Node runs checks; Python serves
 - Regularization: http://localhost:5173/regularization.html#learn/1
 - Detection: http://localhost:5173/detection.html#learn/1
 - Segmentation: http://localhost:5173/segmentation.html#learn/1
+- AutoEncoders (LE3): http://localhost:5173/autoencoders.html#learn/1
+- Variational Autoencoder (LE3): http://localhost:5173/vae.html#learn/1
+- Generative Adversarial Networks (LE3): http://localhost:5173/gan.html#learn/1
+- Normalizing Flows (LE3): http://localhost:5173/flows.html#learn/1
+- Flow Matching and Diffusion Models (LE3): http://localhost:5173/diffusion.html#learn/1
 
-The decks are linked in the sidebar. Each deck stores its completion and recall ratings separately in this browser. Exam drafts last until reload, and you self-grade with the marks in each solution.
+The sidebar groups decks by exam. Exam 2 also has a combined mock exam and mixed practice. Each deck stores its completion and recall ratings separately in this browser. Exam drafts last until reload, and you self-grade with the marks in each solution.
 
 ## Modules
 
@@ -22,6 +27,11 @@ The decks are linked in the sidebar. Each deck stores its completion and recall 
 | Regularization | 46 | 17 | 13 + 13 | 39 |
 | Detection | 132 | 24 | 14 + 14 | 64 |
 | Segmentation | 113 | 23 | 11 + 11 | 59 |
+| AutoEncoders | 32 | 7 | 7 + 7 | 33 |
+| Variational Autoencoder | 43 | 8 | 8 + 8 | 39 |
+| Generative Adversarial Networks | 33 | 7 | 7 + 7 | 34 |
+| Normalizing Flows | 30 | 6 | 7 + 7 | 35 |
+| Flow Matching and Diffusion Models | 80 | 13 | 11 + 11 | 58 |
 
 Learn groups related slides into lessons in deck order. The sidebar and lesson navigation follow the same list. Links such as /#slide/13 open the lesson containing that slide and show the selected source in the panel. Each lesson starts with context, and equations, notes and worked problems appear where the discussion teaches their concepts.
 
@@ -32,6 +42,16 @@ Optimization includes a step-through comparison of SGD, momentum, and Nesterov o
 Detection covers box coordinates and anchors, SSD and YOLO, IoU and AP, Fast and Faster R-CNN, FPN, RetinaNet, FSAF, and FCOS. It includes interactive IoU, centerness, and hard and Soft-NMS demos.
 
 Segmentation covers pixel and instance labels, FCN and PSPNet, Mask R-CNN and Mask Scoring R-CNN, YOLACT, Cascade R-CNN and HTC, rotated regions, and SAM 2. Its demos illustrate 2D RoIAlign interpolation, prototype assembly, greedy versus Fast NMS, and video memory.
+
+AutoEncoders covers reconstruction, decoder generation, encoder features and compression, mean squared error and PCA, stochastic encoders and decoders, denoising, and colorization. Its bottleneck demo shows how changing an input changes the code, reconstruction, and loss.
+
+Variational Autoencoder covers Bayesian inference, the ELBO, likelihood-based reconstruction, Gaussian KL, prior sampling, conditional generation, and β-VAE. Its reparameterization demo shows how the mean, scale, and noise draw determine a sampled code.
+
+Generative Adversarial Networks covers image applications, maximum likelihood and KL as background, adversarial losses, alternating updates, DCGAN, and conditional generation. Its demo shows how each training phase uses the same fake image’s discriminator score.
+
+Normalizing Flows covers reversible maps, scalar and vector change of variables, likelihood training, RealNVP, triangular Jacobians, and compositions. Its density demo shows how stretching or reflecting an interval changes density while preserving probability.
+
+Flow Matching and Diffusion Models covers ODEs and SDEs, Gaussian paths, conditional flow and score matching, DDPM and DDIM sampling, and Diffusion Policy for robot action sequences. Its demos compare deterministic and stochastic paths and show how opposing conditional velocities can meet at one state.
 
 All source pages and original PDFs are included locally. Concept links open the exact source page. The slide panel supports resizing, hiding, enlargement and direct PDF access. External appendix links require internet. Mobile refinement is deferred.
 
