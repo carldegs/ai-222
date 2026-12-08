@@ -144,3 +144,5 @@ a.deck{text-decoration:none;color:inherit}a.deck:not(.active){border:1px solid t
 .cosine-highlight .cosine-spoke,.cosine-projection{stroke:#87551e;stroke-width:1.6}
 .cosine-projection{stroke-dasharray:4 3}
 .cosine-circle figcaption{font-size:12px;line-height:1.6;color:var(--muted)}
+
+.deck-collection + .deck-collection{margin-top:16px}

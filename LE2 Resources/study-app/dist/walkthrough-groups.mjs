@@ -1,8 +1,18 @@
 import {detectionLessons} from './decks/detection-lessons.mjs';
 import {segmentationLessons} from './decks/segmentation-lessons.mjs';
+import {autoencoderLessons} from './decks/autoencoders-lessons.mjs';
+import {vaeLessons} from './decks/vae-lessons.mjs';
+import {ganLessons} from './decks/gan-lessons.mjs';
+import {flowLessons} from './decks/flows-lessons.mjs';
+import {diffusionLessons} from './decks/diffusion-lessons.mjs';
 
 // Each group ends at the given PDF page. Its introduction also works when opened directly.
 export const walkthroughGroups = {
+  autoencoders: autoencoderLessons.map(({title,context,steps})=>[steps.at(-1).end,title,context]),
+  vae: vaeLessons.map(({title,context,steps})=>[steps.at(-1).end,title,context]),
+  gan: ganLessons.map(({title,context,steps})=>[steps.at(-1).end,title,context]),
+  flows: flowLessons.map(({title,context,steps})=>[steps.at(-1).end,title,context]),
+  diffusion: diffusionLessons.map(({title,context,steps})=>[steps.at(-1).end,title,context]),
   detection: detectionLessons.map(({title,context,steps})=>[steps.at(-1).end,title,context]),
   segmentation: segmentationLessons.map(({title,context,steps})=>[steps.at(-1).end,title,context]),
   regularization: [

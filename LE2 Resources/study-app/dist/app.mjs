@@ -1,5 +1,5 @@
 import {cosineCircle} from './cosine-circle.mjs';
-import {getDeck,decks} from './decks.mjs';
+import {getDeck,decks,examCollections} from './decks.mjs';
 import {renderDisplayMath,renderInlineMath as prose} from './inline-math.mjs';
 import {renderInlineReferences} from './references.mjs?v=regularization-1';
 import {clampSlide,readLessonProgress,reviewQueue,scopePractice} from './state.mjs?v=exam-focus';
@@ -8,6 +8,8 @@ import {mixedPractice} from './mixed-practice.mjs';
 import {renderTutor,source} from './tutor.mjs';
 import {renderExam} from './practice-exam.mjs';
 const deck=getDeck(location.pathname);
+const collection=examCollections[deck.collection];
+const optionalLabel=`Optional for ${collection.exam}`;
 const {lessons:topics,resources,equationContext,notationBasics,minibatchAdvantages,challengeConnections,trainingScenario}=deck;
 const $=s=>document.querySelector(s), main=$('#content');
 function linked(text,index=topic){return String(text).split(/(\$[^$\n]+\$)/).map(part=>part.startsWith('$')?prose(part):renderInlineReferences(part,index,deck.references)).join('')}
@@ -47,7 +49,7 @@ function drawNav(){
   const firstSlide=pages[0].slide;
   const optional=deck.optionalFromSlide!==undefined && firstSlide>=deck.optionalFromSlide;
   const divider=firstSlide===deck.optionalFromSlide
-   ? `<div class="topic-scope"><strong>Optional for Exam 2</strong><p>${esc(deck.optionalScopeNote)}</p></div>`
+   ? `<div class="topic-scope"><strong>${optionalLabel}</strong><p>${esc(deck.optionalScopeNote)}</p></div>`
    : '';
   return `${divider}<button type="button" class="topic ${active?'selected':''}" data-walkthrough-lesson="${index}" ${active?'aria-current="page"':''}><span class="topic-dot" aria-hidden="true">${marker}</span><span>${esc(title)}${optional?'<small class="topic-optional">Optional</small>':''}</span></button>`;
  }).join('');
@@ -100,7 +102,7 @@ function referenceOverview({title,intro,notation,headings,rows}){
    <table class="reference-table">
     <thead><tr>${columns.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(({name,when,step,slide,equations=[],mechanism})=>`<tr>
-     <th scope="row">${esc(name)}${slide>=deck.optionalFromSlide?'<small class="topic-optional">Optional for Exam 2</small>':'<br>'}${ref(slide)}</th>
+     <th scope="row">${esc(name)}${slide>=deck.optionalFromSlide?`<small class="topic-optional">${optionalLabel}</small>`:'<br>'}${ref(slide)}</th>
      <td>${prose(when)}</td><td>${prose(step)}</td>
      <td>${equations.map(renderDisplayMath).join('')}${mechanism?`<p class="reference-mechanism">${prose(mechanism)}</p>`:''}</td>
     </tr>`).join('')}</tbody>
@@ -122,7 +124,7 @@ function reference(){
 function referenceResults(value){
  const query=value.trim().toLowerCase();
  const results=lessonReferences.map(({title,index,summary,recall,slides,formulas,optional})=>{
-  const scopeLabel=optional?'Optional for Exam 2':'';
+  const scopeLabel=optional?optionalLabel:'';
   const matchesText=[title,summary,recall,scopeLabel].join(' ').toLowerCase().includes(query);
   const contexts=formulas.map(([name])=>deck.referenceEquationContext?.[name]);
   const derivations=formulas.map(([name])=>deck.referenceDerivations?.[name]);
@@ -154,7 +156,7 @@ function referenceResults(value){
  return results||'<p class="empty">No matching formulas or concepts. Try a shorter term or a method name.</p>';
 }
 function queue(){return reviewQueue(currentPractice().questions,progress.ratings,filter)}
-const practiceModes=[['exam','Practice exam'],['mixed','Mixed practice'],['flashcard','Flashcards'],['theory','Theory drills'],['computation','Computations'],['all','All drills'],['weak','Review weak spots']];
+const practiceModes=[['exam','Practice exam'],['mixed','Mixed practice'],['flashcard','Flashcards'],['theory','Theory drills'],['computation','Computations'],['all','All drills'],['weak','Review weak spots']].filter(([mode])=>mode!=='mixed'||collection.hasCoursePractice);
 function examSourceLinks(item){
  return item.sources.map(([id, page])=>{
   const target=decks[id];
@@ -195,7 +197,7 @@ function tutorSlide(){
 function render(focus=false){
  const isMock=tab==='mock';
  document.body.classList.toggle('view-mock',isMock);
- document.title=isMock?'Mock exam · AI 222 Exam 2':`${deck.title} · AI 222 Exam 2`;
+ document.title=`${isMock?'Mock exam':deck.title} · ${collection.label}`;
  $('.workspace-title h1').textContent=isMock?'Mock exam':deck.title;
  const deckLink=$('#deck-navigation .deck[data-current-deck]');
  deckLink.classList.toggle('active',!isMock);
@@ -218,7 +220,7 @@ function render(focus=false){
   tutor.mountLab(main,slideURL);
  }else{
   if(tab==='mock'){
-   main.innerHTML=renderExam(mockExam,{title:'AI 222 Exam 2 mock',suggestedMinutes:45,sourceLinks:examSourceLinks});
+   main.innerHTML=renderExam(mockExam,{title:`${collection.label} mock`,suggestedMinutes:45,sourceLinks:examSourceLinks});
   }else{
    main.innerHTML=tab==='reference'?reference():tab==='test'?testView():further();
   }
@@ -299,7 +301,7 @@ divider.addEventListener('pointerdown',e=>{divider.setPointerCapture(e.pointerId
 divider.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();resize(divider.getBoundingClientRect().left+(e.key==='ArrowLeft'?-20:20))}});
 function readRoute(){
  if(location.hash==='#mock'){
-  tab='mock';
+  tab=collection.hasCoursePractice?'mock':'learn';
   return;
  }
  const pageHash=location.hash.match(/^#slide\/(\d+)$/);
@@ -320,8 +322,14 @@ function readRoute(){
 readRoute();
 window.addEventListener('hashchange',()=>{readRoute();goSlide(tutorSlide(),false);render()});
 $('#topics').setAttribute('aria-label',`${deck.title} lessons`);
+$('.course').textContent=collection.label;
+$('.course-mock').classList.toggle('hidden',!collection.hasCoursePractice);
 const deckNav=$('#deck-navigation');
-deckNav.innerHTML=Object.values(decks).map(d=>`<a class="deck ${d.id===deck.id?'active':''}" href="${d.href}" ${d.id===deck.id?'data-current-deck':''}><span>${d.number}</span><div>${d.title}<small>${d.slideCount} slides · ${d.tutor.lessons.length} lessons</small></div>${d.id===deck.id?'<b>⌄</b>':''}</a>${d.id===deck.id?'<div id="topic-slot"></div>':''}`).join('');
+const deckLink=d=>`<a class="deck ${d.id===deck.id?'active':''}" href="${d.href}" ${d.id===deck.id?'data-current-deck':''}><span>${d.number}</span><div>${d.title}<small>${d.slideCount} slides · ${d.tutor.lessons.length} lessons</small></div>${d.id===deck.id?'<b>⌄</b>':''}</a>${d.id===deck.id?'<div id="topic-slot"></div>':''}`;
+deckNav.innerHTML=Object.entries(examCollections).map(([id,{label}])=>{
+ const entries=Object.values(decks).filter(d=>d.collection===id);
+ return `<div class="deck-collection"><div class="eyebrow">${label}</div>${entries.map(deckLink).join('')}</div>`;
+}).join('');
 $('#topic-slot').replaceWith($('#topics'));
 $('#slides .icon-link').href=deck.pdf;
 $('#slide-number').max=deck.slideCount;
